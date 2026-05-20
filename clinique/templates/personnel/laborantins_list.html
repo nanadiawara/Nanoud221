@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laborantins</title>
+  </head>
+  <body>
+    <h2>Liste des laborantins</h2>
+
+    <ul>
+      {% for l in laborantins %}
+      <li>{{ l.nom }} {{ l.prenom }} - {{ l.specialite }}</li>
+      {% empty %}
+      <li>Aucun laborantin</li>
+      {% endfor %}
+    </ul>
+  </body>
+</html>

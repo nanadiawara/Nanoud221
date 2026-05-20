@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Choisir un rôle • Clinique</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 24px;
+
+        background: #f5f7fb;
+        color: #0f172a;
+      }
+      h1 {
+        margin-top: 0;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        margin-top: 18px;
+      }
+      .card {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      }
+      .card h2 {
+        font-size: 16px;
+        margin: 0 0 10px 0;
+      }
+      a.btn {
+        display: inline-block;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: #2563eb;
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      a.btn:hover {
+        background: #1d4ed8;
+      }
+      .hint {
+        margin-top: 10px;
+        color: #475569;
+      }
+      .warning {
+        margin-top: 16px;
+        padding: 12px;
+        background: #fee2e2;
+        border: 1px solid #fecaca;
+        border-radius: 12px;
+        color: #7f1d1d;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Personnel • S'authentifier</h1>
+
+    {% if selected_role %}
+    <p class="hint">
+      Votre rôle a été détecté : <b>{{ selected_role }}</b>. Redirection vers
+      votre tableau de bord…
+    </p>
+    <p>
+      <a class="btn" href="{{ redirect_url }}">Aller maintenant</a>
+    </p>
+    {% else %}
+    <p class="hint">
+      Choisissez le type de compte auquel vous souhaitez accéder.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Médecin</h2>
+        <a class="btn" href="{% url 'medecins_list' %}">Accéder</a>
+      </div>
+
+      <div class="card">
+        <h2>Infirmier</h2>
+        <a class="btn" href="{% url 'infirmiers_list' %}">Accéder</a>
+      </div>
+
+      <div class="card">
+        <h2>Laborantin</h2>
+        <a class="btn" href="{% url 'laborantins_list' %}">Accéder</a>
+      </div>
+
+      <div class="card">
+        <h2>Administratif</h2>
+        <a class="btn" href="{% url 'administratifs_list' %}">Accéder</a>
+      </div>
+
+      <div class="card">
+        <h2>Réceptionniste</h2>
+        <a class="btn" href="{% url 'receptionnistes_list' %}">Accéder</a>
+      </div>
+    </div>
+
+    <div class="warning">
+      Si vous n’avez pas de profil métier associé à votre compte, l’accès sera
+      refusé.
+    </div>
+    {% endif %}
+  </body>
+</html>

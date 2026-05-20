@@ -1,39 +1,39 @@
 from django.contrib import admin
 from .models import Medecin, Infirmier, Laborantin, AgentAdministratif, Receptionniste
+from django.contrib.auth.models import User
 
-@admin.register(Medecin)
-class MedecinAdmin(admin.ModelAdmin):
+class PersonnelAdminBase(admin.ModelAdmin):
     def nom_complet(self, obj):
         return f"{obj.nom} {obj.prenom}"
     nom_complet.short_description = "Nom complet"
+
+    def save_model(self, request, obj, form, change):
+        if not obj.user:
+            username = f"{obj.prenom.lower()}.{obj.nom.lower()}"
+            password = obj.mot_de_passe if obj.mot_de_passe else "clinique2025"
+            user, created = User.objects.get_or_create(username=username)
+            if created:
+                user.set_password(password)
+                user.save()
+            obj.user = user
+        super().save_model(request, obj, form, change)
+
+@admin.register(Medecin)
+class MedecinAdmin(PersonnelAdminBase):
     list_display = ('nom_complet', 'specialite')
 
 @admin.register(Infirmier)
-class InfirmierAdmin(admin.ModelAdmin):
-    def nom_complet(self, obj):
-        return f"{obj.nom} {obj.prenom}"
-    nom_complet.short_description = "Nom complet"
-    list_display = ('nom_complet',  'service')
+class InfirmierAdmin(PersonnelAdminBase):
+    list_display = ('nom_complet', 'service')
 
 @admin.register(Laborantin)
-class LaborantinAdmin(admin.ModelAdmin):
-    def nom_complet(self, obj):
-        return f"{obj.nom} {obj.prenom}"
-    nom_complet.short_description = "Nom complet"
+class LaborantinAdmin(PersonnelAdminBase):
     list_display = ('nom_complet', 'specialite')
 
 @admin.register(AgentAdministratif)
-class AgentAdministratifAdmin(admin.ModelAdmin):
-    def nom_complet(self, obj):
-        return f"{obj.nom} {obj.prenom}"
-    nom_complet.short_description = "Nom complet"
+class AgentAdministratifAdmin(PersonnelAdminBase):
     list_display = ('nom_complet', 'service')
-
 
 @admin.register(Receptionniste)
-class Receptionniste(admin.ModelAdmin):
-    def nom_complet(self, obj):
-        return f"{obj.nom} {obj.prenom}"
-    nom_complet.short_description = "Nom complet"
+class ReceptionnisteAdmin(PersonnelAdminBase):
     list_display = ('nom_complet', 'service')
-

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connexion • Clinique</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .container {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        width: 380px;
+        overflow: hidden;
+      }
+      .header {
+        background: linear-gradient(135deg, #1e3a5f, #2563eb);
+        padding: 32px;
+        text-align: center;
+        color: white;
+      }
+      .header .icon {
+        font-size: 48px;
+        margin-bottom: 8px;
+      }
+      .header h1 {
+        font-size: 24px;
+        font-weight: 700;
+      }
+      .header p {
+        font-size: 13px;
+        opacity: 0.85;
+        margin-top: 4px;
+      }
+      .form-body {
+        padding: 32px;
+      }
+      .form-body h2 {
+        font-size: 18px;
+        color: #0f172a;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 6px;
+      }
+      input[type="text"],
+      input[type="password"] {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1.5px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 14px;
+        margin-bottom: 18px;
+        transition: border-color 0.2s;
+        outline: none;
+      }
+      input:focus {
+        border-color: #2563eb;
+      }
+      .btn {
+        width: 100%;
+        padding: 13px;
+        background: linear-gradient(135deg, #1e3a5f, #2563eb);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        letter-spacing: 0.5px;
+      }
+      .btn:hover {
+        opacity: 0.92;
+      }
+      .error {
+        background: #fee2e2;
+        border: 1px solid #fecaca;
+        color: #7f1d1d;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        margin-bottom: 16px;
+        text-align: center;
+      }
+      .footer {
+        text-align: center;
+        padding: 16px;
+        font-size: 12px;
+        color: #9ca3af;
+        border-top: 1px solid #f3f4f6;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="icon">🏥</div>
+        <h1>Clinique</h1>
+        <p>Système de gestion médicale</p>
+      </div>
+      <div class="form-body">
+        <h2>Connexion</h2>
+        {% if form.errors %}
+        <div class="error">Identifiants incorrects. Veuillez réessayer.</div>
+        {% endif %}
+        <form method="post">
+          {% csrf_token %}
+          <label>Nom d'utilisateur</label>
+          <input
+            type="text"
+            name="username"
+            autofocus
+            placeholder="prenom.nom"
+          />
+          <label>Mot de passe</label>
+          <input type="password" name="password" placeholder="••••••••" />
+          <input type="hidden" name="next" value="{{ next }}" />
+          <button class="btn" type="submit">Se connecter</button>
+        </form>
+      </div>
+      <div class="footer">Accès réservé au personnel autorisé</div>
+    </div>
+  </body>
+</html>

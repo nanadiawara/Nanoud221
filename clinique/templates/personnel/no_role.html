@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Accès refusé</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: #f1f5f9;
+      }
+      .card {
+        background: white;
+        padding: 40px;
+        border-radius: 16px;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+      h2 {
+        color: #7f1d1d;
+      }
+      p {
+        color: #475569;
+        margin-top: 10px;
+      }
+      a {
+        color: #2563eb;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h2>⚠️ Aucun profil associé</h2>
+      <p>
+        Votre compte n'est lié à aucun rôle.<br />
+        Contactez l'administrateur.
+      </p>
+      <p style="margin-top: 20px">
+        <a href="/accounts/logout/">Se déconnecter</a>
+      </p>
+    </div>
+  </body>
+</html>

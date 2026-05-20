@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clinique • Accueil</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 32px;
+      }
+      .header {
+        text-align: center;
+        color: white;
+        margin-bottom: 40px;
+      }
+      .header h1 {
+        font-size: 32px;
+        font-weight: 700;
+      }
+      .header p {
+        font-size: 16px;
+        opacity: 0.85;
+        margin-top: 8px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 16px;
+        width: 100%;
+        max-width: 800px;
+      }
+      .card {
+        background: white;
+        border-radius: 16px;
+        padding: 28px 20px;
+        text-align: center;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        transition: transform 0.2s;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+      }
+      .card .icon {
+        font-size: 40px;
+        margin-bottom: 12px;
+      }
+      .card h3 {
+        font-size: 16px;
+        color: #0f172a;
+        margin-bottom: 16px;
+        font-weight: 700;
+      }
+      .card a {
+        display: block;
+        background: linear-gradient(135deg, #1e3a5f, #2563eb);
+        color: white;
+        padding: 10px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .card a:hover {
+        opacity: 0.9;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>🏥 Clinique</h1>
+      <p>Système de gestion médicale — Choisissez votre profil</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">👨‍⚕️</div>
+        <h3>Médecin</h3>
+        <a href="{% url 'login_role' 'medecin' %}">Se connecter</a>
+      </div>
+      <div class="card">
+        <div class="icon">🩺</div>
+        <h3>Infirmier</h3>
+        <a href="{% url 'login_role' 'infirmier' %}">Se connecter</a>
+      </div>
+      <div class="card">
+        <div class="icon">🔬</div>
+        <h3>Laborantin</h3>
+        <a href="{% url 'login_role' 'laborantin' %}">Se connecter</a>
+      </div>
+      <div class="card">
+        <div class="icon">🖥️</div>
+        <h3>Administratif</h3>
+        <a href="{% url 'login_role' 'administratif' %}">Se connecter</a>
+      </div>
+      <div class="card">
+        <div class="icon">📋</div>
+        <h3>Réceptionniste</h3>
+        <a href="{% url 'login_role' 'receptionniste' %}">Se connecter</a>
+      </div>
+    </div>
+  </body>
+</html>

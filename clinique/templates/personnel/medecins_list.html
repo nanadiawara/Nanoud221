@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Médecins</title>
+  </head>
+  <body>
+    <h2>Liste des médecins</h2>
+
+    <ul>
+      {% for m in medecins %}
+      <li>{{ m.nom }} {{ m.prenom }} - {{ m.specialite }}</li>
+      {% empty %}
+      <li>Aucun médecin</li>
+      {% endfor %}
+    </ul>
+  </body>
+</html>
